@@ -1,0 +1,29 @@
+{
+  "sdk_demo": {
+    "seconds": 15,
+    "records": 795,
+    "records_by_feed": [
+      203,
+      198,
+      197,
+      197
+    ],
+    "records_while_running": 795,
+    "npu_hz": 852000000
+  },
+  "endurance": {
+    "seconds": 600,
+    "records": 31202,
+    "records_by_feed": [
+      7801,
+      7801,
+      7800,
+      7800
+    ],
+    "fps": 52.00333333333333,
+    "peak_board_c": 70.387,
+    "backend_drops": 0,
+    "reconnects": 0,
+    "ingress_gaps_over_500_ms": 0
+  }
+}
