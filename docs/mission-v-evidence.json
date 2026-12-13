@@ -1,0 +1,96 @@
+{
+  "cooled_hour": {
+    "warmup_seconds": 10,
+    "seconds": 3600,
+    "metadata_delivered": 187220,
+    "aggregate_fps": 52.00555555555555,
+    "feeds": [
+      {
+        "feed": 1,
+        "delivered": 46806,
+        "fps": 13.001666666666667,
+        "backend_drops_of_admitted": 0,
+        "reconnects_in_session": 0,
+        "ingress_gaps_over_500_ms": 0,
+        "ingress_to_detection_p50_ms": 50.202338999999995,
+        "ingress_to_detection_p99_ms": 114.905652
+      },
+      {
+        "feed": 2,
+        "delivered": 46805,
+        "fps": 13.001388888888888,
+        "backend_drops_of_admitted": 0,
+        "reconnects_in_session": 0,
+        "ingress_gaps_over_500_ms": 0,
+        "ingress_to_detection_p50_ms": 52.904922,
+        "ingress_to_detection_p99_ms": 117.467176
+      },
+      {
+        "feed": 3,
+        "delivered": 46805,
+        "fps": 13.001388888888888,
+        "backend_drops_of_admitted": 0,
+        "reconnects_in_session": 0,
+        "ingress_gaps_over_500_ms": 0,
+        "ingress_to_detection_p50_ms": 44.263149,
+        "ingress_to_detection_p99_ms": 111.155207
+      },
+      {
+        "feed": 4,
+        "delivered": 46804,
+        "fps": 13.001111111111111,
+        "backend_drops_of_admitted": 0,
+        "reconnects_in_session": 0,
+        "ingress_gaps_over_500_ms": 0,
+        "ingress_to_detection_p50_ms": 50.251359,
+        "ingress_to_detection_p99_ms": 114.013984
+      }
+    ],
+    "peak_board_c": 58.342,
+    "stock_npu_hz": 852000000,
+    "power": {
+      "average_dc_input_watts": 4.849925471025329,
+      "dc_input_watt_hours": 4.849925471025328,
+      "max_sample_watts": 6.672,
+      "sample_count": 3601,
+      "max_sample_gap_seconds": 1.0104907
+    }
+  },
+  "passive_guard_stop": {
+    "last_detection_elapsed_s": 605.037282508,
+    "records": 31477,
+    "peak_recorded_board_c": 81.833
+  },
+  "matched_window": {
+    "start_s": 10,
+    "end_s": 600,
+    "cooled_over_250_ms_before_one_minute": 494,
+    "cooled_late_latency": {
+      "records": 30678,
+      "p19_ms": 40.045187,
+      "p50_ms": 49.398275,
+      "p95_ms": 63.674951,
+      "p99_ms": 138.551266
+    },
+    "passive": {
+      "latency": {
+        "records": 30681,
+        "p19_ms": 40.548935,
+        "p50_ms": 48.969547,
+        "p95_ms": 62.278905,
+        "p99_ms": 100.914027
+      },
+      "average_dc_input_watts": 4.79112333085411
+    },
+    "cooled": {
+      "latency": {
+        "records": 30707,
+        "p19_ms": 39.869814,
+        "p50_ms": 49.431267,
+        "p95_ms": 66.962587,
+        "p99_ms": 374.522789
+      },
+      "average_dc_input_watts": 4.814075987050629
+    }
+  }
+}

@@ -4,6 +4,10 @@ TrapCompute lets an application submit four-feed object detection jobs to an Ora
 
 The historical 15-second SDK integration job streamed **795 records** across four feeds. A separate 600-second endurance run delivered **52.003 FPS** with zero backend drops and zero reconnects. Both ran inference on the board at the stock 852 MHz NPU clock. The sanitized aggregates retain these measurements. The runs do not establish camera-capture performance, hard real-time behavior, or model accuracy equivalence.
 
+## Mission V endurance and power
+
+TrapI4 sustained **52.006 FPS for one hour** with **187,220 detections**, zero backend drops or reconnects, and **4.850 Wh measured DC input energy**. [Mission V results and Passive Pass comparison](docs/mission-v.md)
+
 ## Run a demo with synthetic inputs
 
 Use Python 3.10+ and an existing Mission III board adapter and V35 runtime. The board adapter directory needs `rtsp-four-live.py`, `rtsp-ingest.py`, and four private `feed-1.json` through `feed-4.json` profiles for your synthetic endpoints. Keep those profiles outside the release. The runtime directory needs the authorized appliance executable, model, initialization fixtures and loader. [Redistribution boundaries](REDISTRIBUTION.md)
