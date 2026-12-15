@@ -1,0 +1,79 @@
+{
+  "streams": 4,
+  "per_stream_fps": 35,
+  "scheduled_seconds": 3600,
+  "scheduled_frames": 504000,
+  "delivered_frames": 503995,
+  "delivered_fps": 139.9986,
+  "duplicate_frames": 0,
+  "detection_mismatches": 0,
+  "skipped_frames": 5,
+  "skipped_window": [
+    "52:39.664",
+    "52:39.700"
+  ],
+  "deadline_ms": 28.57,
+  "deadline_misses": 23,
+  "deadline_miss_incidents": [
+    {
+      "start": "50:56.929",
+      "frames": 4
+    },
+    {
+      "start": "52:39.650",
+      "frames": 19
+    }
+  ],
+  "delivery_rate_pct": 99.999,
+  "on_time_rate_pct": 99.9944,
+  "p50_ms": 9.584,
+  "p95_ms": 10.343,
+  "p99_ms": 10.622,
+  "max_ms": 56.918,
+  "first_5_min": {
+    "frames": 42000,
+    "p50_ms": 9.556,
+    "p95_ms": 10.327,
+    "p99_ms": 10.618
+  },
+  "final_5_min": {
+    "frames": 42000,
+    "p50_ms": 9.598,
+    "p95_ms": 10.35,
+    "p99_ms": 10.619
+  },
+  "guard_samples": 3601,
+  "guard_samples_at_1116_mhz": 3601,
+  "guard_peak_c": 53.072,
+  "telemetry_samples": 3600,
+  "telemetry_npu_samples_at_1116_mhz": 3600,
+  "telemetry_peak_c_by_zone": {
+    "cpub_thermal_zone": 47.926,
+    "cpul_thermal_zone": 48.546,
+    "ddr_thermal_zone": 51.088,
+    "gpu_thermal_zone": 48.422,
+    "npu_thermal_zone": 52.762
+  },
+  "cooling_devices_active_samples": 0,
+  "cpu6_samples_at_416_mhz": 3539,
+  "cpu6_samples_at_2002_mhz": 10,
+  "power_samples": 3988,
+  "max_sample_gap_s": 1.006,
+  "window_samples": 3600,
+  "average_dc_input_w": 4.57,
+  "dc_input_energy_wh": 4.57,
+  "esp32_counter_wh": 4.57,
+  "peak_sample_w": 6.555,
+  "p95_sample_w": 5.251,
+  "average_v": 4.949,
+  "minimum_v": 4.84,
+  "average_a": 0.923,
+  "peak_a": 1.321,
+  "frames_per_joule": 30.64,
+  "millijoules_per_frame": 32.64,
+  "idle_before_samples": 136,
+  "idle_before_mean_w": 3.075,
+  "idle_before_median_w": 2.935,
+  "idle_after_samples": 244,
+  "idle_after_mean_w": 2.894
+}

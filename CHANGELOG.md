@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3 — 2026-12-15
+
+- Added Operation Half Million, a one-hour Afterburner endurance run with YOLOv5n at 640×640, 4 × 35 FPS and an NPU clock of 1,116 MHz. 503,995 of 504,000 scheduled frames were delivered (139.9986 FPS), with 0 detection mismatches. Latency was P50 9.584 ms and P99 10.622 ms. Monitored DC input averaged 4.570 W. See [docs/half-million.md](docs/half-million.md).
+- Reported the run's failures: 5 skipped frames and 23 deadline misses, where a deadline miss is scheduling-to-completion latency over 28.57 ms. They occurred in two incidents, at 50:56 and 52:39. The cause is not established, and the CPU6 `schedutil` observation is documented as a hypothesis.
+- Added `afterburner-640/src/dual-zero-endurance.cpp`, which differs from v0.2 only in a 3,600 s duration cap and a start timestamp. Also added `verify_endurance.py`, `endurance-results.json` and `trim_telemetry.py`.
+- Published the raw evidence as a v0.3 release asset, with telemetry reduced to privacy-reviewed fields. The unredacted telemetry stays private, and the models and fixtures are not redistributed.
+- v0.1, v0.2 and Mission V files and evidence are unchanged.
+
 ## v0.2 — 2026-12-14
 
 - Added the Afterburner 640 NPU scheduling benchmark as a separate harness: four logical streams over resident preprocessed 640×640 fixtures, a zero-copy output handoff, and CPU decode on core 6 overlapped with NPU execution. Source is in `afterburner-640/src/`. See [docs/afterburner-640.md](docs/afterburner-640.md).

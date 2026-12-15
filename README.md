@@ -18,8 +18,9 @@ Afterburner 640 is a separate harness. It measures the NPU on fixed four-stream 
 | Mission V (3,600 s) | 4 × RTSP/H.264, decoded on board | V35 | 852 MHz | 52.006 delivered | 44–53 ms P50 per feed, ingress to detection | 4.850 W DC |
 | Afterburner 640 (60 s) | 4 × resident local fixtures | YOLOv5s | 1,116 MHz | 60 scheduled, all delivered | 18.39 / 19.04 ms, schedule to detection | not measured |
 | Afterburner 640 (60 s) | 4 × resident local fixtures | YOLOv5n | 1,116 MHz | 140 scheduled, all delivered | 9.50 / 10.31 ms, schedule to detection | not measured |
+| Half Million (3,600 s) | 4 × resident local fixtures | YOLOv5n | 1,116 MHz | 139.9986 delivered (503,995 of 504,000) | 9.584 / 10.343 ms, schedule to detection | 4.570 W monitored DC input |
 
-In both Afterburner runs, every frame's detections matched the one-at-a-time reference output. The 60 and 140 FPS figures are the rates tested, not maximums. [Design, results, limitations and reproduction](docs/afterburner-640.md) · [Evidence package (v0.2 release)](https://github.com/jerem-six/TrapCompute/releases/tag/v0.2)
+In every Afterburner run, every delivered frame's detections matched the one-at-a-time reference output. The figures are the rates tested, not maximums. The one-hour run skipped 5 frames and had 23 deadline misses (latency over 28.57 ms) in two brief incidents, so it did not meet its zero-exception criteria. Its power figure covers a fixture-only workload, so it can't be compared directly with Mission V. [Operation Half Million results](docs/half-million.md) · [Evidence package (v0.3 release)](https://github.com/jerem-six/TrapCompute/releases/tag/v0.3) [Design, results, limitations and reproduction](docs/afterburner-640.md) · [Evidence package (v0.2 release)](https://github.com/jerem-six/TrapCompute/releases/tag/v0.2)
 
 ## Run a demo with synthetic inputs
 
@@ -52,7 +53,7 @@ From J6, run `python -B sdk/demo.py --seconds 15`. The demo uses only the SDK fo
 | `GET /v1/jobs/{id}` | Check job state and per-feed record counts. |
 | `GET /v1/jobs/{id}/results?cursor=0&limit=128` | Page available detection records using the returned cursor. |
 
-Run `python -B verify.py` from this directory to verify the checksums and reconcile the sanitized counts offline. To recompute the Afterburner 640 results from the release evidence, run `python -B afterburner-640/verify_afterburner.py PATH/TO/trapcompute-afterburner-640-evidence`. See the [changelog](CHANGELOG.md).
+Run `python -B verify.py` from this directory to verify the checksums and reconcile the sanitized counts offline. To recompute the Afterburner 640 results from the release evidence, run `python -B afterburner-640/verify_afterburner.py PATH/TO/trapcompute-afterburner-640-evidence`. For the one-hour run, use `afterburner-640/verify_endurance.py` with the v0.3 package. See the [changelog](CHANGELOG.md).
 
 ## License
 
