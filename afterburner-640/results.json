@@ -1,0 +1,36 @@
+{
+  "yolov5s": {
+    "streams": 4,
+    "per_stream_fps": 15,
+    "scheduled_seconds": 60,
+    "unique_frame_records": 3600,
+    "aggregate_scheduled_fps": 60.0,
+    "p50_ms": 18.39,
+    "p95_ms": 19.04,
+    "p99_ms": 19.25,
+    "max_ms": 20.19,
+    "frames_matching_reference": 3600,
+    "fixtures_exercised": 88,
+    "npu_hz": 1116000000,
+    "peak_thermal_zone_c": 53.26,
+    "mean_npu_wait_ms": 15.99,
+    "mean_cpu6_post_ms": 2.17
+  },
+  "yolov5n": {
+    "streams": 4,
+    "per_stream_fps": 35,
+    "scheduled_seconds": 60,
+    "unique_frame_records": 8400,
+    "aggregate_scheduled_fps": 140.0,
+    "p50_ms": 9.5,
+    "p95_ms": 10.31,
+    "p99_ms": 10.58,
+    "max_ms": 11.25,
+    "frames_matching_reference": 8400,
+    "fixtures_exercised": 88,
+    "npu_hz": 1116000000,
+    "peak_thermal_zone_c": 50.9,
+    "mean_npu_wait_ms": 6.6,
+    "mean_cpu6_post_ms": 2.74
+  }
+}

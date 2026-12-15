@@ -4,4 +4,6 @@ The [MIT License](LICENSE) covers original TrapCompute-owned source and document
 
 This release contains original Python source, documentation, checksum files and sanitized numeric aggregates. Source and media provenance remains in the private frozen evidence. Use the synthetic test-pattern recipe for public demos.
 
+The Afterburner 640 source in `afterburner-640/src/` is original TrapCompute code covered by the MIT License. The v0.2 evidence package contains that source, board-built binaries of it, run logs, reference detection TSVs and checksums. It leaves out the compiled YOLOv5 `.nb` models and the 88 input fixtures. The fixtures are preprocessed frames from third-party images whose terms don't permit redistribution here. The models are YOLOv5 derivatives compiled for the VIPLite NPU. Only the fixture SHA-256 manifest is published.
+
 The Mission III board adapter, appliance, V35 model and VIPLite runtime are external prerequisites. Acquire and use the exact components through authorized channels and preserve applicable upstream notices. FFmpeg, GStreamer and any relay remain external and subject to their own terms. [FFmpeg licensing](https://ffmpeg.org/legal.html) · [GStreamer licensing](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/licensing.html)

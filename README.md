@@ -8,6 +8,19 @@ The historical 15-second SDK integration job streamed **795 records** across fou
 
 TrapI4 sustained **52.006 FPS for one hour** with **187,220 detections**, zero backend drops or reconnects, and **4.850 Wh measured DC input energy**. [Mission V results and Passive Pass comparison](docs/mission-v.md)
 
+## Afterburner 640: NPU scheduling benchmark
+
+Afterburner 640 is a separate harness. It measures the NPU on fixed four-stream schedules using preprocessed 640×640 fixtures held in NPU memory, with a zero-copy output handoff and CPU decode overlapped with inference. It does not replace the end-to-end results above. It has no RTSP, no H.264 decoding, no network path and no power measurement.
+
+| Benchmark | Input path | Model | NPU clock | Aggregate FPS | Latency P50 / P95 | Power |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| v0.1 endurance (600 s) | 4 × RTSP/H.264, decoded on board | V35 | 852 MHz | 52.003 delivered | — | — |
+| Mission V (3,600 s) | 4 × RTSP/H.264, decoded on board | V35 | 852 MHz | 52.006 delivered | 44–53 ms P50 per feed, ingress to detection | 4.850 W DC |
+| Afterburner 640 (60 s) | 4 × resident local fixtures | YOLOv5s | 1,116 MHz | 60 scheduled, all delivered | 18.39 / 19.04 ms, schedule to detection | not measured |
+| Afterburner 640 (60 s) | 4 × resident local fixtures | YOLOv5n | 1,116 MHz | 140 scheduled, all delivered | 9.50 / 10.31 ms, schedule to detection | not measured |
+
+In both Afterburner runs, every frame's detections matched the one-at-a-time reference output. The 60 and 140 FPS figures are the rates tested, not maximums. [Design, results, limitations and reproduction](docs/afterburner-640.md) · [Evidence package (v0.2 release)](https://github.com/jerem-six/TrapCompute/releases/tag/v0.2)
+
 ## Run a demo with synthetic inputs
 
 Use Python 3.10+ and an existing Mission III board adapter and V35 runtime. The board adapter directory needs `rtsp-four-live.py`, `rtsp-ingest.py`, and four private `feed-1.json` through `feed-4.json` profiles for your synthetic endpoints. Keep those profiles outside the release. The runtime directory needs the authorized appliance executable, model, initialization fixtures and loader. [Redistribution boundaries](REDISTRIBUTION.md)
@@ -39,7 +52,7 @@ From J6, run `python -B sdk/demo.py --seconds 15`. The demo uses only the SDK fo
 | `GET /v1/jobs/{id}` | Check job state and per-feed record counts. |
 | `GET /v1/jobs/{id}/results?cursor=0&limit=128` | Page available detection records using the returned cursor. |
 
-Run `python -B verify.py` from this directory to verify the checksums and reconcile the sanitized counts offline.
+Run `python -B verify.py` from this directory to verify the checksums and reconcile the sanitized counts offline. To recompute the Afterburner 640 results from the release evidence, run `python -B afterburner-640/verify_afterburner.py PATH/TO/trapcompute-afterburner-640-evidence`. See the [changelog](CHANGELOG.md).
 
 ## License
 

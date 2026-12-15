@@ -1,0 +1,13 @@
+# Changelog
+
+## v0.2 — 2026-12-14
+
+- Added the Afterburner 640 NPU scheduling benchmark as a separate harness: four logical streams over resident preprocessed 640×640 fixtures, a zero-copy output handoff, and CPU decode on core 6 overlapped with NPU execution. Source is in `afterburner-640/src/`. See [docs/afterburner-640.md](docs/afterburner-640.md).
+- Recorded two 60-second runs at an NPU clock of 1,116 MHz. YOLOv5s: 60 FPS scheduled and delivered, latency P50 18.39 ms and P95 19.04 ms. YOLOv5n: 140 FPS scheduled and delivered, latency P50 9.50 ms and P95 10.31 ms. All frames matched the reference detections.
+- Published the raw evidence as a v0.2 release asset: frame logs, board telemetry, reference TSVs, binaries, sources and checksums. The models and fixtures are not redistributed.
+- Added `afterburner-640/verify_afterburner.py` and `afterburner-640/results.json` for offline recomputation.
+- The v0.1 SDK, its 52.003 FPS end-to-end result and the Mission V results are unchanged. Afterburner 640 includes no RTSP, H.264 decoding, network path or power measurement.
+
+## v0.1 — 2026-12-13
+
+- First release. The TrapCompute SDK runs four-feed RTSP/H.264 detection on the Orange Pi 4 Pro with a 52.003 FPS 600-second endurance result. Mission V (one hour, 52.006 FPS, 4.850 W DC input) was added after the release.
