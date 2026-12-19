@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-18",
+  "evidence_type": "operator-reported transcript aggregates",
+  "model": "TrapLab-Vision640-S-A733",
+  "model_sha256": "7eb5013c482fd28047a34de2ba1c9b1f639fbcafc079f5ae5867b338c9c5d6ac",
+  "model_input": [
+    640,
+    640,
+    3
+  ],
+  "jpeg_output_quality": 95,
+  "network_configuration": {
+    "npu_hz": 1188000000,
+    "npu_rail_uv": 890000,
+    "nsi_hz": 800000000,
+    "mbus_hz": 600000000
+  },
+  "http_warm_mean_fps": 43.987,
+  "afterburner_http_warm_mean_fps": 53.519,
+  "direct_ssh_short_runs": {
+    "warm_mean_fps_by_run": [
+      64.802,
+      65.248,
+      65.386,
+      65.997,
+      65.071
+    ],
+    "mean_of_run_means_fps": 65.3008,
+    "best_batch_fps": 66.161,
+    "frames_validated": 640,
+    "frames_submitted": 640
+  },
+  "direct_ssh_five_minute": {
+    "elapsed_seconds": 300.27,
+    "frames_validated": 19168,
+    "frames_submitted": 19168,
+    "warm_transfer_inference_fps": 64.884,
+    "minimum_warm_batch_fps": 48.277,
+    "session_wall_fps": 63.83588104039698
+  },
+  "native_nsi900_short_screen": {
+    "frames": 320,
+    "fps": 70.7750016,
+    "nsi_hz": 900000000,
+    "network": false
+  },
+  "limitations": [
+    "Repeated JPEG corpus, not diverse independent frames",
+    "Warm throughput excludes between-batch validation",
+    "No overnight qualification",
+    "No raw logs or camera imagery in public package"
+  ]
+}

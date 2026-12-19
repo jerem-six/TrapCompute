@@ -1,4 +1,12 @@
-# TrapCompute v0.1
+# TrapCompute
+
+## V4.1 — Afterburner Streaming Edition (2026-12-18)
+
+**65.301 FPS mean warm JPEG-to-JPEG network throughput** across five independent short runs; a separate five-minute direct SSH streaming test validated 19,168/19,168 frames at 64.884 warm FPS (63.84 FPS including intervening client verification). Original 640×640 Vision640-S model, annotated JPEG output at quality 95, no model or workload reduction. Experimental hardware configuration; not overnight qualification.
+
+[Source, setup, protocol and benchmark limitations](v4.1/README.md) · [Reported aggregate results](v4.1/results.json)
+
+## Historical v0.1 SDK and Afterburner results
 
 TrapCompute lets an application submit four-feed object detection jobs to an Orange Pi 4 Pro A733 board. The SDK exposes a private SSH-forwarded endpoint. The board decodes the H.264 feeds and keeps one native V35 model resident for each job. J6 receives detection metadata.
 

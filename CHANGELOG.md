@@ -1,5 +1,12 @@
 # Changelog
 
+## V4.1 — 2026-12-18 (Afterburner Streaming Edition)
+
+- Added native persistent JPEG worker, streaming adapters, direct SSH reference and endurance clients, and a live camera example in `v4.1/`.
+- Five independent short runs averaged 65.301 warm FPS; five-minute test validated 19,168/19,168 frames at 64.884 warm FPS (63.84 FPS session wall rate). See [results and limitations](v4.1/README.md).
+- Public configuration uses operator-supplied paths and destinations. The inference source is unchanged; physical-hardware qualification applies to the private original, not a fresh run of the sanitized package.
+- No firmware, driver, model, runtime, private image fixtures, or camera recordings are included. Earlier benchmark source and evidence are preserved.
+
 ## v0.3 — 2026-12-15
 
 - Added Operation Half Million, a one-hour Afterburner endurance run with YOLOv5n at 640×640, 4 × 35 FPS and an NPU clock of 1,116 MHz. 503,995 of 504,000 scheduled frames were delivered (139.9986 FPS), with 0 detection mismatches. Latency was P50 9.584 ms and P99 10.622 ms. Monitored DC input averaged 4.570 W. See [docs/half-million.md](docs/half-million.md).
