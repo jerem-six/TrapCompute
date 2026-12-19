@@ -1,5 +1,11 @@
 # Changelog
 
+## V4.1.2 — two-board packaging
+
+- Added a dual-board ARM64 Debian engine package, `4.1.2+external1`, and a Windows/Python client installer. Both boards passed package installation-state, model checksum, compatibility and inference/render smoke tests. The Zero 3W APT run reported a write error after setup; package state was confirmed clean and subsequent provisioning and smoke test passed.
+- Compiled models and vendor runtimes remain external; one-time local model provisioning checks the expected SHA-256. No firmware, clocks or network settings are changed.
+- Prior V4.1 performance figures remain separate from the stock installation and smoke-test claims.
+
 ## V4.1 — 2026-12-18 (Afterburner Streaming Edition)
 
 - Added native persistent JPEG worker, streaming adapters, direct SSH reference and endurance clients, and a live camera example in `v4.1/`.
