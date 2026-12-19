@@ -7,13 +7,13 @@ The V4.1.2 packaging update keeps the V4.1 streaming protocol and original engin
 - Orange Pi Zero 3W (A733), tested with its existing vendor VIPLite runtime and OpenCV 4.10.
 - AArch64 userland, compatible glibc (tested 2.43 and 2.41 respectively), OpenSSH and Python 3.10+ on the workstation.
 
-The private V4.1.2 engine package was installed and passed the synthetic-JPEG inference/render test on both boards. The public external-model packaging variant is a separate candidate pending hardware qualification. The client was tested against both boards; the Windows CMD installer has not been separately qualified.
+The public `4.1.2+external1` ARM64 Debian package was installed on both Orange Pi 4 Pro and Orange Pi Zero 3W from the identical verified package. Both passed model SHA-256 verification, compatibility preflight and the synthetic TCV4 JPEG inference/render smoke test after local model provisioning. The Zero 3W APT invocation reported a write error after package setup; `dpkg` subsequently reported the requested version installed and `dpkg --audit` was clean. Its separately invoked provisioning and smoke test passed. The cause of the APT error is unresolved. The Python client was tested against both boards in earlier qualification; the Windows CMD installer has not been separately exercised.
 
 ## Public redistribution boundary
 
 No compiled model, vendor runtime/headers, real input fixtures, reference dataset, camera recording or credentials are included. The package builder generates its own neutral synthetic initialization data and smoke image. It consumes already built TrapCompute workers (see the original [engine source](../v4.1/engine/vision-worker-stream.cpp)) and verifies their recorded SHA-256 hashes. See [redistribution](../REDISTRIBUTION.md).
 
-## Install (once the public engine package is qualified and released)
+## Install (after downloading the release assets)
 
 First establish the compatible vendor NPU driver, VIPLite/OpenCV runtime, and an authorized copy of the original Vision640-S compiled model independently. Install the public Debian package and provision your model:
 
