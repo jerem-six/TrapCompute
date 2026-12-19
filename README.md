@@ -6,6 +6,12 @@
 
 [Source, setup, protocol and benchmark limitations](v4.1/README.md) · [Reported aggregate results](v4.1/results.json)
 
+## Broke Boys Need Boards Too
+
+[![Buy me a chip on Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20chip-Ko--fi-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/jeremsix)
+
+TrapCompute is free and support is entirely optional. If this project saved you time or helped you build something, a tip helps fund new single-board computers, testing equipment, NPU research and independent hardware validation at TrapLab. No paywalls, just more boards and more benchmarks.
+
 ## Historical v0.1 SDK and Afterburner results
 
 TrapCompute lets an application submit four-feed object detection jobs to an Orange Pi 4 Pro A733 board. The SDK exposes a private SSH-forwarded endpoint. The board decodes the H.264 feeds and keeps one native V35 model resident for each job. J6 receives detection metadata.
