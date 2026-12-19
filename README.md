@@ -4,7 +4,7 @@
 
 [Public packaging instructions and qualification status](v4.1.2/README.md) · [Redistribution boundaries](REDISTRIBUTION.md)
 
-The public external-model engine package (`4.1.2+external1`) passed installed-command compatibility and synthetic JPEG inference/render smoke tests on both Orange Pi 4 Pro and Orange Pi Zero 3W. Compiled models and vendor runtimes are provisioned separately. Binary release assets are awaiting publication. Performance figures below refer to prior measured experimental configurations.
+The public external-model engine package (`4.1.2+external1`) passed installed-command compatibility and synthetic JPEG inference/render smoke tests on both Orange Pi 4 Pro and Orange Pi Zero 3W. Compiled models and vendor runtimes are provisioned separately. Check [GitHub Releases](https://github.com/jerem-six/TrapCompute/releases) for the downloadable public assets. Performance figures below refer to prior measured experimental configurations.
 
 ## V4.1 — Afterburner Streaming Edition (2026-12-18)
 
