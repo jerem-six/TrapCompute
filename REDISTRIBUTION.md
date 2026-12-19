@@ -11,3 +11,11 @@ The Mission III board adapter, appliance, V35 model and VIPLite runtime are exte
 ## V4.1 streaming edition
 
 The `v4.1/` directory contains original TrapCompute source, setup notes and operator-reported aggregate results. It does not include the compiled `.nb` model, initialization tensors, JPEG corpus, reference dataset, vendor libraries/headers, device-tree binaries, private network configuration, camera recordings or original logs. Obtain prerequisites via authorized channels and preserve all applicable upstream notices. Keep private input and output data outside the repository.
+
+## V4.1.2 public installers
+
+The public external-model edition (`4.1.2+external1` Debian engine and `4.1.2` workstation client) is designed to distribute TrapCompute-owned software and its locally generated synthetic initialization/smoke-test data only. It does not bundle a compiled Vision640-S `.nb` model, upstream weights, vendor runtime libraries or headers, private fixture/reference data, camera recordings or credentials. The native workers are built from the TrapCompute engine source and use separately installed compatible runtimes. The public package builder generates the synthetic data; no third-party corpus is copied into the package.
+
+Users must obtain the compatible model and runtime through authorized channels, comply with their respective terms, and provision the model locally using `trapcompute-model install`. The expected model SHA-256 identifies the tested artifact; it does not grant distribution rights. The private bundled-model laboratory package is not a public release asset. No change is made to any upstream license or to existing exclusions. If separate permission for a specific model or runtime is established, document its provenance, applicable license and required notices before including it in a public package.
+
+See [V4.1.2 packaging and qualification status](v4.1.2/README.md).
