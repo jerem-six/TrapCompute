@@ -1,10 +1,10 @@
 # TrapCompute
 
-## V4.1.2 — two-board installer preparation
+## V4.1.2 — two-board installer
 
 [Public packaging instructions and qualification status](v4.1.2/README.md) · [Redistribution boundaries](REDISTRIBUTION.md)
 
-Private V4.1.2 packages passed inference smoke tests on Orange Pi 4 Pro and Zero 3W. The public external-model engine package remains pending build and board qualification; no public V4.1.2 binary release is available yet. Performance figures below refer to prior measured experimental configurations.
+The public external-model engine package (`4.1.2+external1`) passed installed-command compatibility and synthetic JPEG inference/render smoke tests on both Orange Pi 4 Pro and Orange Pi Zero 3W. Compiled models and vendor runtimes are provisioned separately. Binary release assets are awaiting publication. Performance figures below refer to prior measured experimental configurations.
 
 ## V4.1 — Afterburner Streaming Edition (2026-12-18)
 
