@@ -1,5 +1,11 @@
 # TrapCompute
 
+## V4.1.2 — two-board installer preparation
+
+[Public packaging instructions and qualification status](v4.1.2/README.md) · [Redistribution boundaries](REDISTRIBUTION.md)
+
+Private V4.1.2 packages passed inference smoke tests on Orange Pi 4 Pro and Zero 3W. The public external-model engine package remains pending build and board qualification; no public V4.1.2 binary release is available yet. Performance figures below refer to prior measured experimental configurations.
+
 ## V4.1 — Afterburner Streaming Edition (2026-12-18)
 
 **65.301 FPS mean warm JPEG-to-JPEG network throughput** across five independent short runs; a separate five-minute direct SSH streaming test validated 19,168/19,168 frames at 64.884 warm FPS (63.84 FPS including intervening client verification). Original 640×640 Vision640-S model, annotated JPEG output at quality 95, no model or workload reduction. Experimental hardware configuration; not overnight qualification.
