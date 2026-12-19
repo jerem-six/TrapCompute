@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trapcompute-client"
+version = "4.1.2"
+description = "TrapCompute V4.1 direct SSH streaming workstation client"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "TrapLab"}]
+dependencies = []
+
+[project.optional-dependencies]
+live = ["opencv-python>=4", "numpy"]
+
+[project.scripts]
+trapcompute = "trapcompute_client.cli:main"
+
+[project.urls]
+Repository = "https://github.com/jerem-six/TrapCompute"
+
+[tool.setuptools.packages.find]
+where = ["src"]
