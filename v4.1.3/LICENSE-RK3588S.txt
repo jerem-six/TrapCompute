@@ -1,0 +1,72 @@
+TrapCompute V4.1.3 Dual1 | Rockchip Worker License
+Copyright (c) 2026 TrapLab. All rights reserved in the proprietary portions.
+
+1. What this license covers
+
+This license applies only to TrapLab's new Rockchip-specific implementation
+in the ARM64 executable /usr/lib/trapcompute/vision-worker-rk3588s.
+It covers the new RKNN backend integration, Rockchip-specific execution
+and resource management, and original Rockchip-specific output handling
+and performance optimizations. It does not claim exclusive rights over
+the underlying ideas, algorithms or interface.
+
+The existing MIT-licensed material incorporated into that executable
+remains under MIT, including the reused V4.1 streaming worker code for
+the TCV4 protocol, JPEG processing, detection handling and rendering.
+If code is available under MIT, its MIT permissions govern that code.
+See LICENSE.txt for the complete notice. This license does not apply to
+the workstation client, launcher scripts, A733 components, vendor code,
+models, documentation or other third-party material.
+
+2. Free noncommercial use
+
+Anyone who obtains a lawful copy may install and run the unmodified
+worker as part of TrapCompute for noncommercial purposes, free of charge
+and without registration or individual approval. This includes personal
+projects, hobby use, noncommercial education and noncommercial research.
+You may make copies needed for installation, backup and recovery.
+
+3. Commercial use and distribution
+
+Use for commercial advantage, in a business's operations, for a paying
+client, or in a paid product or service requires a separate written
+license from TrapLab. Request permission at jeremyrray@gmail.com.
+
+The free grant does not permit modification, redistribution, sublicensing,
+sale or publication of the proprietary portions, alone or in a package.
+Contact the same address for separate written permission. You may share
+the official release link. No restriction overrides non-waivable rights
+under applicable law or rights under a separate applicable license.
+
+4. Warranty and liability
+
+To the fullest extent permitted by applicable law, TrapLab provides the
+proprietary portions as is, without express or implied warranties,
+including merchantability, fitness for a particular purpose and
+noninfringement. To the fullest extent permitted by applicable law,
+TrapLab and its licensors will not be liable for claims, damages or other
+liability arising from the use of, or inability to use, the proprietary
+portions, whether in contract, tort or otherwise, including lost data,
+lost profits and indirect, incidental or consequential damages. Nothing
+in this license excludes or limits liability that cannot lawfully be
+excluded or limited.
+
+5. Termination of the free noncommercial grant
+
+If you materially breach Section 2 or 3, TrapLab may give you written
+notice describing the breach. If you do not correct it within 30 days
+after receiving that notice, your free grant under Section 2 ends
+automatically at the end of that period. Correcting the breach in time
+keeps the grant in effect. This period does not authorize any use or
+distribution outside the grant.
+
+When the grant ends, you must stop using and copying the proprietary
+portions under that grant. You must delete copies of those portions
+under your control, including backups, except to the extent retention
+is required by law or permitted under a separate license. You may not
+restore or use retained copies under the terminated grant.
+
+Termination applies only to your free grant for the proprietary portions
+described in Section 1. It does not affect rights under MIT, any other
+license or any separate written agreement, or rights that applicable
+law does not allow you to waive. Section 4 survives termination.

@@ -1,8 +1,26 @@
 # Licensing and redistribution
 
-The [MIT License](LICENSE) covers original TrapCompute-owned source and documentation only. It leaves upstream models, weights, SDKs, runtime libraries, vendor-derived assets, datasets and media outside the grant. The separate TrapLab-A733 license applies to the material it covers.
+The [MIT License](LICENSE) covers the original TrapCompute source and documentation in this repository. It leaves upstream models, weights, SDKs, runtime libraries, vendor-derived assets, datasets and media outside the grant. The separate TrapLab-A733 license applies to the material it covers.
 
-This release contains original Python source, documentation, checksum files and sanitized numeric aggregates. Source and media provenance remains in the private frozen evidence. Use the synthetic test-pattern recipe for public demos.
+## V4.1.3 Dual1
+
+The [repository MIT licence](LICENSE) and all earlier grants remain in effect. The combined ARM64 package is a mixed-licence distribution. Its Rockchip implementation is supplied as a binary in the Debian asset. This repository documents the release and does not include that implementation.
+
+| Material | What you can do |
+| --- | --- |
+| Workstation client and installer, launchers, provisioning scripts, original A733 components, self-tests and TrapCompute documentation | Use, modify, distribute and sell under MIT. Retain the copyright and permission notice in copies or substantial portions. |
+| Existing MIT code inside the Rockchip worker | The same MIT rights continue to apply to those portions. |
+| New TrapLab portions of `vision-worker-rk3588s` | Lawful recipients may install and run the unmodified worker as part of TrapCompute for noncommercial purposes, including noncommercial education and research. Installation, backup and recovery copies are permitted. |
+| Combined Debian package and bundles containing the proprietary worker | The free grant does not permit redistribution, modification, sublicensing, sale or publication of the proprietary portions. Share the official release link. Obtain separate written permission before mirroring or repackaging the combined asset. |
+| Models, weights, SDKs, drivers and runtimes | Obtain separately under applicable terms. Neither the MIT grant nor the Rockchip worker licence supplies rights to these components. |
+
+Commercial use of the proprietary portions, including business operations and paid client work, requires a separate written licence. Contact [TrapLab](mailto:jeremyrray@gmail.com) for commercial or redistribution permission. The [worker licence](v4.1.3/LICENSE-RK3588S.txt) defines its scope, warranty limits and the 30-day remedy period after written notice of material breach. Termination of the free grant leaves existing MIT permissions and separate agreements intact.
+
+See the [package licence](v4.1.3/LICENSE.txt), [notice](v4.1.3/NOTICE.txt) and [Rockchip RKNN SDK licence](v4.1.3/LICENSE-ROCKCHIP-RKNN.txt). The SDK licence accompanies the notices for Rockchip software. It does not relicense TrapCompute code. Rockchip does not endorse this project.
+
+## Historical releases
+
+The original SDK release contains original Python source, documentation, checksum files and sanitized numeric aggregates. Source and media provenance remains in the private frozen evidence. Use the synthetic test-pattern recipe for public demos.
 
 The Afterburner 640 source in `afterburner-640/src/` is original TrapCompute code covered by the MIT License. The v0.2 evidence package contains that source, board-built binaries of it, run logs, reference detection TSVs and checksums. It leaves out the compiled YOLOv5 `.nb` models and the 88 input fixtures. The fixtures are preprocessed frames from third-party images whose terms don't permit redistribution here. The models are YOLOv5 derivatives compiled for the VIPLite NPU. Only the fixture SHA-256 manifest is published. The v0.3 Half Million package follows the same rules. Its board telemetry is reduced to privacy-reviewed fields, and the unredacted log stays private.
 

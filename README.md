@@ -1,5 +1,13 @@
 # TrapCompute
 
+## V4.1.3 Dual1 — Allwinner A733 and Rockchip RK3588S
+
+Use one Windows client for Orange Pi 4 Pro, the previously tested Orange Pi Zero 3W configuration and Cool Pi 4B. You need an authorized, board-specific compiled model and a compatible runtime. No verified public download for the required models is available through this project.
+
+**Mixed licensing.** Existing MIT permissions remain intact. The combined Debian package contains a proprietary Rockchip worker with free noncommercial use. Commercial use and redistribution of the proprietary portions require separate written permission.
+
+[Compatibility, setup and test results](v4.1.3/README.md) · [Release notes](v4.1.3/RELEASE-NOTES.md) · [Asset manifest](v4.1.3/ASSETS.json) · [Distribution terms](REDISTRIBUTION.md)
+
 ## V4.1.2 — two-board installer
 
 [Public packaging instructions and qualification status](v4.1.2/README.md) · [Redistribution boundaries](REDISTRIBUTION.md)
@@ -16,7 +24,7 @@ The public external-model engine package (`4.1.2+external1`) passed installed-co
 
 [![Buy me a chip on Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20chip-Ko--fi-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/jeremsix)
 
-TrapCompute is free and support is entirely optional. If this project saved you time or helped you build something, a tip helps fund new single-board computers, testing equipment, NPU research and independent hardware validation at TrapLab. No paywalls, just more boards and more benchmarks.
+Support is entirely optional. If this project saved you time or helped you build something, a tip helps fund new single-board computers, testing equipment, NPU research and independent hardware validation at TrapLab.
 
 ## Historical v0.1 SDK and Afterburner results
 
@@ -77,4 +85,4 @@ Run `python -B verify.py` from this directory to verify the checksums and reconc
 
 ## License
 
-Original TrapCompute-owned code and documentation are MIT-licensed. See [LICENSE](LICENSE) and the [redistribution boundaries](REDISTRIBUTION.md).
+The original source and documentation in this repository retain their [MIT licence](LICENSE). The [redistribution policy](REDISTRIBUTION.md) explains the separate terms for the V4.1.3 Rockchip binary and third-party materials.

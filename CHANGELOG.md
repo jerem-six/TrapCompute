@@ -1,5 +1,11 @@
 # Changelog
 
+## V4.1.3 Dual1 — A733 and RK3588S
+
+- Added Cool Pi 4B support to the ARM64 engine alongside the A733 workers. The Windows client uses the existing TCV4 protocol over SSH.
+- Documented [board compatibility and verification](v4.1.3/README.md), including the limits of the earlier throughput result and emulated checks.
+- Kept models and runtimes external. The [worker terms](v4.1.3/LICENSE-RK3588S.txt) apply only to new proprietary portions. V4.1.2 and existing MIT grants are unchanged.
+
 ## V4.1.2 — two-board packaging
 
 - Added a dual-board ARM64 Debian engine package, `4.1.2+external1`, and a Windows/Python client installer. Both boards passed package installation-state, model checksum, compatibility and inference/render smoke tests. The Zero 3W APT run reported a write error after setup; package state was confirmed clean and subsequent provisioning and smoke test passed.
