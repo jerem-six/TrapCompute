@@ -1,10 +1,12 @@
 # TrapCompute V4.1.3 Dual1
 
+**Prepared, not yet available for download.** The [V4.1.2 A733 installers](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.2) remain available. V4.1.2 does not support the Cool Pi 4B.
+
 One Windows client can send JPEGs over SSH to an Orange Pi running the Allwinner A733 worker or a Cool Pi 4B running the Rockchip RK3588S worker. The ARM64 package selects a worker on the board. Each request returns detections and an annotated JPEG over the existing TCV4 connection.
 
 **Check your model before upgrading.** You need the exact compiled file for your board and permission to use it. No public acquisition path for either exact model has been verified. If you lack the file or the rights, stop before installing. The software does not download weights.
 
-[Release notes](RELEASE-NOTES.md) · [Asset manifest](ASSETS.json) · [Redistribution](../REDISTRIBUTION.md) · [V4.1.2 for A733](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.2)
+[Preview notes](RELEASE-NOTES.md) · [Planned assets](ASSETS.json) · [Redistribution](../REDISTRIBUTION.md) · [V4.1.2 for A733](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.2)
 
 ## Compatibility
 
@@ -26,10 +28,10 @@ The Debian package requires ARM64 Linux, glibc 2.41 or later, libstdc++6, Python
 
 Run `sha256sum /path/to/model` on the board. A matching digest establishes file identity only. Confirm permission for your intended use with the model provider, including commercial deployment where relevant. A generic YOLOv5s download or a fresh conversion can produce different bytes. Renaming a file does not make it compatible.
 
-## Install and check
+## Installation after publication
 
 1. Review the [package notice](NOTICE.txt), [MIT scope](LICENSE.txt), [Rockchip worker terms](LICENSE-RK3588S.txt) and [RKNN SDK licence](LICENSE-ROCKCHIP-RKNN.txt). The combined Debian package contains a proprietary worker even when installed on an A733 board.
-2. Obtain the board package and Windows installer from [GitHub Releases](https://github.com/jerem-six/TrapCompute/releases). Compare each downloaded file with the [manifest](ASSETS.json) or [release checksums](SHA256SUMS). The GitHub source archives do not include the worker binary.
+2. Wait for the V4.1.3 release before following these steps. Once published, use the board package and Windows installer from that release. Compare each downloaded file with the [manifest](ASSETS.json) or [release checksums](SHA256SUMS). The GitHub source archives do not include the worker binary.
 3. Keep the existing engine, model and Windows environment for rollback. If your application requires a specific earlier engine, keep that installation in place.
 4. Install on the intended board. Skip the model installation command if the authorized model is already provisioned. Substitute its actual absolute path otherwise. Run both checks as the account that will run inference.
 
@@ -59,7 +61,7 @@ The live command also needs OpenCV, NumPy and `TRAPCOMPUTE_CAMERA_URL`. Benchmar
 
 **Physical throughput on an earlier build.** The Cool Pi 4B engineering build returned 36,433 verified replies in 300 seconds, **121.44 aggregate FPS**. Three concurrent clients sent JPEGs over Ethernet and SSH. The board decoded each input, ran Native-005 INT8 at 640 × 640, postprocessed detections, rendered and encoded a quality-95 JPEG. The client checked the returned metadata and image digest against saved results for a shuffled set of 32 images. The count excludes 18 warm-up and 35 late replies. The run used a temporary performance CPU policy. The installer does not set it. This result measures that workload across clients. It does not predict default throughput, a single camera rate or the speed of the packaged worker.
 
-**Physical compatibility with the shipping programs.** The Windows client exercised the 4.1.3 programs in isolated package roots on real accelerators. Each board processed 32 reference images four times. Both passed preflight, smoke tests and model provisioning, including rejection of a bad replacement. The client verified detections and repeated output consistency. Mean warm rates over the last three batches were 52.677 FPS on Orange Pi 4 Pro and 73.817 FPS on Cool Pi 4B. The Orange Pi missed the short check's 60 FPS target. This short check uses a different workload from the 300-second benchmark. Neither check measures field accuracy. These installs did not exercise a persistent upgrade, package triggers or a reboot.
+**Physical compatibility with the prepared programs.** The Windows client exercised the 4.1.3 programs in isolated package roots on real accelerators. Each board processed 32 reference images four times. Both passed preflight, smoke tests and model provisioning, including rejection of a bad replacement. The client verified detections and repeated output consistency. The Orange Pi missed the short check's 60 FPS target. This short check uses a different workload from the 300-second benchmark. Neither check measures field accuracy. These installs did not exercise a persistent upgrade, package triggers or a reboot.
 
 **Emulation of the final Rockchip binary.** ARM64 QEMU with a simulated RKNN runtime produced byte-identical replies from the earlier and final workers in 14 cases, seven with detections and seven without. Both rejected a 33-frame batch. This checks response compatibility under simulated inputs. It provides no NPU throughput or accuracy measurement.
 

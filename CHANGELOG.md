@@ -1,8 +1,8 @@
 # Changelog
 
-## V4.1.3 Dual1 — A733 and RK3588S
+## V4.1.3 Dual1 — prepared, not yet available for download
 
-- Added Cool Pi 4B support to the ARM64 engine alongside the A733 workers. The Windows client uses the existing TCV4 protocol over SSH.
+- Prepared Cool Pi 4B support to the ARM64 engine alongside the A733 workers. The Windows client uses the existing TCV4 protocol over SSH.
 - Documented [board compatibility and verification](v4.1.3/README.md), including the limits of the earlier throughput result and emulated checks.
 - Kept models and runtimes external. The [worker terms](v4.1.3/LICENSE-RK3588S.txt) apply only to new proprietary portions. V4.1.2 and existing MIT grants are unchanged.
 

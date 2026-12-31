@@ -1,5 +1,7 @@
 {
-  "tag": "v4.1.3",
+  "status": "prepared",
+  "available_for_download": false,
+  "planned_tag": "v4.1.3",
   "name": "TrapCompute V4.1.3 Dual1",
   "revision": "Final-R2",
   "release_notes": "v4.1.3/RELEASE-NOTES.md",

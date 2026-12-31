@@ -2,11 +2,13 @@
 
 ## V4.1.3 Dual1 — Allwinner A733 and Rockchip RK3588S
 
-Use one Windows client for Orange Pi 4 Pro, the previously tested Orange Pi Zero 3W configuration and Cool Pi 4B. You need an authorized, board-specific compiled model and a compatible runtime. No verified public download for the required models is available through this project.
+**Prepared, not yet available for download.** [Download V4.1.2 for A733](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.2). Rockchip support is planned for V4.1.3.
+
+Dual1 uses one Windows client for Orange Pi 4 Pro, the previously tested Orange Pi Zero 3W configuration and Cool Pi 4B. You need an authorized, board-specific compiled model and a compatible runtime. No verified public download for the required models is available through this project.
 
 **Mixed licensing.** Existing MIT permissions remain intact. The combined Debian package contains a proprietary Rockchip worker with free noncommercial use. Commercial use and redistribution of the proprietary portions require separate written permission.
 
-[Compatibility, setup and test results](v4.1.3/README.md) · [Release notes](v4.1.3/RELEASE-NOTES.md) · [Asset manifest](v4.1.3/ASSETS.json) · [Distribution terms](REDISTRIBUTION.md)
+[Compatibility, setup and test results](v4.1.3/README.md) · [Preview notes](v4.1.3/RELEASE-NOTES.md) · [Planned assets](v4.1.3/ASSETS.json) · [Distribution terms](REDISTRIBUTION.md)
 
 ## V4.1.2 — two-board installer
 
