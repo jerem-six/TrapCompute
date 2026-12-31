@@ -2,13 +2,15 @@
 
 ## V4.1.3 Dual1 — Allwinner A733 and Rockchip RK3588S
 
-**Prepared, not yet available for download.** [Download V4.1.2 for A733](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.2). Rockchip support is planned for V4.1.3.
+**Download V4.1.3:** [Board engine, ARM64 .deb](https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/trapcompute-engine_4.1.3_arm64.deb) · [Windows installer](https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/TrapCompute-V4.1.3-Windows-Installer.zip) · [Checksums](https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/SHA256SUMS) · [All release files](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.3)
 
-Dual1 uses one Windows client for Orange Pi 4 Pro, the previously tested Orange Pi Zero 3W configuration and Cool Pi 4B. You need an authorized, board-specific compiled model and a compatible runtime. No verified public download for the required models is available through this project.
+**Models are not included, and this is not a ready-to-run install.** The software needs the exact compiled model for your board, which you must already have and be permitted to use. No verified public download for either model exists. Without that file, inference will not run. [Check the required models](v4.1.3/README.md#identify-your-model) before installing.
+
+Dual1 uses one Windows client for Orange Pi 4 Pro, the previously tested Orange Pi Zero 3W configuration and Cool Pi 4B. It also needs a compatible vendor runtime, supplied separately. [V4.1.2 for A733](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.2) remains available.
 
 **Mixed licensing.** Existing MIT permissions remain intact. The combined Debian package contains a proprietary Rockchip worker with free noncommercial use. Commercial use and redistribution of the proprietary portions require separate written permission.
 
-[Compatibility, setup and test results](v4.1.3/README.md) · [Preview notes](v4.1.3/RELEASE-NOTES.md) · [Planned assets](v4.1.3/ASSETS.json) · [Distribution terms](REDISTRIBUTION.md)
+[Compatibility, setup and test results](v4.1.3/README.md) · [Release notes](v4.1.3/RELEASE-NOTES.md) · [Asset manifest](v4.1.3/ASSETS.json) · [Distribution terms](REDISTRIBUTION.md)
 
 ## V4.1.2 — two-board installer
 

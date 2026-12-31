@@ -1,7 +1,9 @@
 {
-  "status": "prepared",
-  "available_for_download": false,
-  "planned_tag": "v4.1.3",
+  "status": "released",
+  "available_for_download": true,
+  "models_included": false,
+  "tag": "v4.1.3",
+  "release_url": "https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.3",
   "name": "TrapCompute V4.1.3 Dual1",
   "revision": "Final-R2",
   "release_notes": "v4.1.3/RELEASE-NOTES.md",
@@ -10,55 +12,64 @@
       "name": "trapcompute-engine_4.1.3_arm64.deb",
       "description": "ARM64 board engine",
       "bytes": 143768,
-      "sha256": "c92c48fb3f40cf36e7f5455ba92229927d75836e94c85a6e975a594697d31c39"
+      "sha256": "c92c48fb3f40cf36e7f5455ba92229927d75836e94c85a6e975a594697d31c39",
+      "url": "https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/trapcompute-engine_4.1.3_arm64.deb"
     },
     {
       "name": "TrapCompute-V4.1.3-Windows-Installer.zip",
       "description": "Offline Windows installer",
       "bytes": 19458,
-      "sha256": "320e3fecb27a7f5af647c7d722f00e282ffe62ff754deaa9c5c33c744725b6c2"
+      "sha256": "320e3fecb27a7f5af647c7d722f00e282ffe62ff754deaa9c5c33c744725b6c2",
+      "url": "https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/TrapCompute-V4.1.3-Windows-Installer.zip"
     },
     {
       "name": "SHA256SUMS",
       "description": "Checksums for the other eight downloads",
       "bytes": 701,
-      "sha256": "f327bb2c578fb4d655809f44a9fd4d401b3fd7ddf082d0278a3c4953e15432a6"
+      "sha256": "f327bb2c578fb4d655809f44a9fd4d401b3fd7ddf082d0278a3c4953e15432a6",
+      "url": "https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/SHA256SUMS"
     },
     {
       "name": "README.txt",
       "description": "Installation and rollback",
       "bytes": 4466,
-      "sha256": "ce9738f5b94c6fbcae6ccf605b8067532bf0e13b82dad615b7cb9ec4151fbe1f"
+      "sha256": "ce9738f5b94c6fbcae6ccf605b8067532bf0e13b82dad615b7cb9ec4151fbe1f",
+      "url": "https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/README.txt"
     },
     {
       "name": "RELEASE_NOTES.md",
       "description": "Package notes",
       "bytes": 3281,
-      "sha256": "e39897a0499392c5a325e193bbf7b5452ec33c2144c0b1502d202b260528c334"
+      "sha256": "e39897a0499392c5a325e193bbf7b5452ec33c2144c0b1502d202b260528c334",
+      "url": "https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/RELEASE_NOTES.md"
     },
     {
       "name": "LICENSE.txt",
       "description": "MIT terms and component scope",
       "bytes": 1752,
-      "sha256": "ef0690a2a94c1187d7e3d8ae4c4233e0d6c5ea899d15c9d1b9c2ac48a8173b90"
+      "sha256": "ef0690a2a94c1187d7e3d8ae4c4233e0d6c5ea899d15c9d1b9c2ac48a8173b90",
+      "url": "https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/LICENSE.txt"
     },
     {
       "name": "LICENSE-RK3588S.txt",
       "description": "Proprietary worker terms",
       "bytes": 3745,
-      "sha256": "bf9a6449d933301daade2ceb513c9b77f35a48c01b62a8173ece1ad2a1cbace9"
+      "sha256": "bf9a6449d933301daade2ceb513c9b77f35a48c01b62a8173ece1ad2a1cbace9",
+      "url": "https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/LICENSE-RK3588S.txt"
     },
     {
       "name": "LICENSE-ROCKCHIP-RKNN.txt",
       "description": "Rockchip SDK licence",
       "bytes": 7639,
-      "sha256": "d005b4a9a787ac1023fc7d353d9f263047e892b4edb9207303915e4a29b93c8e"
+      "sha256": "d005b4a9a787ac1023fc7d353d9f263047e892b4edb9207303915e4a29b93c8e",
+      "url": "https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/LICENSE-ROCKCHIP-RKNN.txt"
     },
     {
       "name": "NOTICE.txt",
       "description": "Third-party and distribution notices",
       "bytes": 1240,
-      "sha256": "f87f475e52ed72ff2bb4c65fd60c3085349c399de02185cd092ea6be50033d3d"
+      "sha256": "f87f475e52ed72ff2bb4c65fd60c3085349c399de02185cd092ea6be50033d3d",
+      "url": "https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/NOTICE.txt"
     }
   ]
 }
