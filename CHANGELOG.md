@@ -1,5 +1,11 @@
 # Changelog
 
+## V4.1.4 — public YOLOv5s models
+
+- Added support for models users obtain themselves: Radxa's ready-made A733 file, or a local A733 or RK3588S conversion installed with `--custom`. See the [model guide](v4.1.4/README.md). No models are included.
+- Added a separate A733 companion worker for Radxa's file, with [source](v4.1.4/engine/vision-worker-radxa.cpp). The existing A733 and RK3588S workers and the Windows client are byte-identical to V4.1.3.
+- Changed A733 behaviour: one worker, check or model installation at a time, custom models must be installed before use, and extra engine commands are no longer passed through. See the [release notes](v4.1.4/RELEASE-NOTES.md).
+
 ## V4.1.3 Dual1 — A733 and RK3588S
 
 - Added Cool Pi 4B support to the ARM64 engine alongside the A733 workers. The Windows client uses the existing TCV4 protocol over SSH.

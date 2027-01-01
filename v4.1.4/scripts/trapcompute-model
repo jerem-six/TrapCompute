@@ -1,0 +1,250 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: MIT
+"""TrapCompute 4.1.4. Keep worker stdout strictly binary."""
+import fcntl
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+
+LIB = Path("/usr/lib/trapcompute")
+DATA = Path("/usr/share/trapcompute")
+MODELS = Path("/var/lib/trapcompute/models")
+ACTIVE = MODELS / "active.sha256"
+RADXA = "63a261fcf92b00467c89089541383f4032d5f9f64a2bda5b9e3baa9036faa698"
+A733 = "7eb5013c482fd28047a34de2ba1c9b1f639fbcafc079f5ae5867b338c9c5d6ac"
+RK = "b1948ba5f4f0e69e41e5a5eaac1b4f50721d25222cf1b31be60a5aa2beb5c2d0"
+RUNTIME = "d31fc19c85b85f6091b2bd0f6af9d962d5264a4e410bfb536402ec92bac738e8"
+
+
+def digest(path):
+    if not path.is_file():
+        raise ValueError(f"Missing file: {path}")
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1048576), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def verify(path, expected):
+    if digest(path) != expected:
+        raise ValueError(f"SHA-256 mismatch: {path}")
+
+
+def board():
+    name = Path("/proc/device-tree/model").read_bytes().rstrip(b"\0").decode()
+    if platform.machine() != "aarch64":
+        raise ValueError("Requires an aarch64 userspace")
+    if name == "Orange Pi 4 Pro":
+        return "4pro", Path("/usr/lib/sun60iw2-npu")
+    if name in ("sun60iw2", "Orange Pi Zero 3W", "OrangePi Zero 3W"):
+        return "zero3w", Path("/opt/yolov5/lib")
+    if name == "RK3588S CoolPi 4B Board":
+        runtime = LIB / "rk3588s"
+        if not (runtime / "librknnrt.so").is_file():
+            runtime = Path("/opt/koolio")
+        return "rk3588s", runtime
+    raise ValueError("Unqualified device tree model: " + name)
+
+
+def lock_engine():
+    # Both A733 workers share this stable, package-owned directory inode.
+    fd = os.open(LIB, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise ValueError("TrapCompute engine busy. Stop the running worker and retry.")
+    os.set_inheritable(fd, True)
+    return fd
+
+
+def active_hash(private):
+    if ACTIVE.is_symlink():
+        raise ValueError("Invalid model selection")
+    if not ACTIVE.exists():
+        return private  # V4.1.3 installation
+    value = ACTIVE.read_text(encoding="ascii").strip()
+    if not re.fullmatch("[0-9a-f]{64}", value):
+        raise ValueError("Invalid model selection")
+    return value
+
+
+def location(rk, h):
+    if h == (RK if rk else A733):
+        return MODELS / ("native005-int8.rknn" if rk else "TrapLab-Vision640-S-A733.nb")
+    return MODELS / (h + (".rknn" if rk else ".nb"))
+
+
+def command(target, runtime, h, model, init):
+    rk = target == "rk3588s"
+    env = os.environ.copy()
+    if rk:
+        verify(runtime / "librknnrt.so", RUNTIME)
+        env["LD_LIBRARY_PATH"] = f"{runtime}:{runtime}/lib"
+        engine = "vision-worker-rk3588s"
+    else:
+        for lib in ("libNBGlinker.so", "libVIPhal.so"):
+            if not (runtime / lib).is_file():
+                raise ValueError(f"VIPLite runtime missing: {runtime / lib}")
+        env["LD_LIBRARY_PATH"] = str(runtime)
+        if h == RADXA:
+            engine = "vision-worker-radxa-" + target
+        else:
+            engine = "vision-worker-stream" if target == "4pro" else "vision-worker-zero3w"
+    return [str(LIB / engine), "--worker", str(model), *init], env
+
+
+def preflight(cmd, env, rk, runtime):
+    deps = subprocess.check_output(["ldd", cmd[0]], env=env, text=True)
+    if "not found" in deps or (rk and f"librknnrt.so => {runtime}/librknnrt.so " not in deps):
+        raise ValueError("Missing or unexpected worker dependencies\n" + deps)
+    subprocess.run(["sha256sum", "--check", "--status", "SHA256SUMS"],
+                   cwd=DATA, check=True)
+
+
+def smoke(cmd, env, lock, installing=False):
+    jpg = (DATA / "smoke.jpg").read_bytes()
+    request = struct.pack("<II", 1, len(jpg)) + jpg + bytes(4)
+    # Under sudo, run the native parser with the invoking user's device access.
+    drop = {}
+    if installing and os.geteuid() == 0 and int(os.getenv("SUDO_UID", "0")):
+        import pwd
+        uid, gid = int(os.environ["SUDO_UID"]), int(os.environ["SUDO_GID"])
+        user = pwd.getpwuid(uid)
+        drop = dict(user=uid, group=gid, extra_groups=os.getgrouplist(user.pw_name, gid))
+        env = dict(env, HOME=user.pw_dir)
+    result = subprocess.run(cmd, env=env, cwd="/", input=request, capture_output=True,
+                            timeout=40, pass_fds=(() if lock is None else (lock,)), **drop)
+    if result.returncode:
+        detail = result.stderr.decode(errors="replace")[-1200:].strip()
+        if "requires planar input" in detail or "planar input quantization" in detail:
+            raise ValueError("Wrong input layout: custom A733 models require planar RGB "
+                             "UINT8 [640,640,3,1], zero point 0 and scale 0.0039216. No fallback.")
+        raise ValueError(f"Model rejected by {Path(cmd[0]).name} (exit {result.returncode}). "
+                         f"Check model format, input layout and device access.\n{detail}")
+    stream = io.BytesIO(result.stdout)
+
+    def blob():
+        n = int.from_bytes(stream.read(4), "little")
+        if not 0 < n <= 16777216:
+            raise ValueError("Invalid worker response size")
+        data = stream.read(n)
+        if len(data) != n:
+            raise ValueError("Truncated worker response")
+        return data
+
+    if stream.read(8) != b"TCV4\x01\0\0\0":
+        raise ValueError("Invalid worker handshake or count")
+    obj = json.loads(blob())
+    image = blob()
+    if (not isinstance(obj, dict) or
+            (obj.get("index"), obj.get("width"), obj.get("height")) != (0, 64, 64) or
+            not isinstance(obj.get("detections"), list) or not image.startswith(b"\xff\xd8") or
+            not image.endswith(b"\xff\xd9") or stream.read(1)):
+        raise ValueError("Invalid worker result")
+
+
+def label(h, private):
+    if h == private:
+        return "TrapLab"
+    if h == RADXA:
+        return "public vendor (Radxa)"
+    return "custom | format accepted, detection quality not verified"
+
+
+def install(args, target, runtime, lock, init):
+    custom = len(args) == 3 and args[:2] == ["install", "--custom"]
+    if (not custom and (len(args) != 2 or args[0] != "install")) or os.geteuid() != 0:
+        raise ValueError("Usage: sudo trapcompute-model install [--custom] FILE")
+    source = Path(args[-1])
+    if not source.is_file():
+        raise ValueError("Model file not found")
+    rk = target == "rk3588s"
+    private = RK if rk else A733
+    MODELS.mkdir(mode=0o755, parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=MODELS) as temp:
+        folder = Path(temp)
+        staged = folder / ("candidate.rknn" if rk else "candidate.nb")
+        with source.open("rb") as src, staged.open("xb") as dst:
+            shutil.copyfileobj(src, dst)
+            dst.flush()
+            os.fsync(dst.fileno())
+        h = digest(staged)
+        if h in ((RADXA, A733) if rk else (RK,)):
+            raise ValueError("Model targets a different board")
+        if h != private and h != RADXA and not custom:
+            raise ValueError("Unknown SHA-256. Use install --custom FILE for a trusted compatible model.")
+        staged.chmod(0o644)
+        folder.chmod(0o711)
+        cmd, env = command(target, runtime, h, staged, init)
+        preflight(cmd, env, rk, runtime)
+        smoke(cmd, env, lock, installing=True)
+        verify(staged, h)
+        record = folder / "selection"
+        with record.open("x", encoding="ascii") as f:
+            f.write(h + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        record.chmod(0o644)
+        # A different model always has a different destination. Commit selection last.
+        staged.replace(location(rk, h))
+        record.replace(ACTIVE)
+    print("Installed", label(h, private), "|", h, "|", Path(cmd[0]).name)
+
+
+def main():
+    args = sys.argv[1:]
+    target, runtime = board()
+    rk = target == "rk3588s"
+    private = RK if rk else A733
+    init = [] if rk else [str(DATA / "init-a.bin"), str(DATA / "init-b.bin")]
+    installer = Path(sys.argv[0]).name == "trapcompute-model"
+    if not installer and not args:
+        print("Usage: trapcompute-worker --check | --self-test | --worker")
+        return
+    lock = lock_engine() if not rk or installer else None
+    if installer:
+        return install(args, target, runtime, lock, init)
+    h = active_hash(private)
+    model = location(rk, h)
+    override = os.getenv("TRAPCOMPUTE_RKNN_MODEL") if rk else None
+    if args[0] == "--worker" and len(args) == (2 if rk else 4):
+        override = args[1]
+        init = args[2:]
+    elif args not in (["--worker"], ["--check"], ["--self-test"]):
+        raise ValueError("Expected --worker, --check or --self-test")
+    if override is not None:
+        if not all(Path(p).is_absolute() for p in [override, *init]):
+            raise ValueError("Use absolute model and initialization paths")
+        model = Path(override)
+        candidate = digest(model)
+        if candidate != h and candidate != private and (rk or candidate != RADXA):
+            raise ValueError("Unknown model. Install it explicitly with --custom first.")
+        h = candidate
+    elif model.is_symlink():
+        raise ValueError("Invalid installed model path")
+    verify(model, h)
+    cmd, env = command(target, runtime, h, model, init)
+    if args[0] == "--worker":
+        os.execve(cmd[0], cmd, env)
+    preflight(cmd, env, rk, runtime)
+    print(target, "|", label(h, private), "|", Path(cmd[0]).name, "| SHA-256", h, flush=True)
+    if args[0] == "--self-test":
+        smoke(cmd, env, lock)
+        print("TCV4 JPEG inference and render smoke test PASS")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        sys.exit(str(exc))

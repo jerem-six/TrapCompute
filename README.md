@@ -1,10 +1,28 @@
 # TrapCompute
 
+## V4.1.4 — use public YOLOv5s models on all three boards
+
+**Download V4.1.4:** [Board engine, ARM64 .deb](https://github.com/jerem-six/TrapCompute/releases/download/v4.1.4/trapcompute-engine_4.1.4_arm64.deb) · [Windows installer, unchanged from 4.1.3](https://github.com/jerem-six/TrapCompute/releases/download/v4.1.4/TrapCompute-V4.1.3-Windows-Installer.zip) · [Checksums](https://github.com/jerem-six/TrapCompute/releases/download/v4.1.4/SHA256SUMS) · [All release files](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.4)
+
+**Models are not included, but you can now get one yourself.** Follow the [model guide](v4.1.4/README.md):
+
+| Board | Radxa's ready-made model | Model you convert |
+| --- | ---: | ---: |
+| Orange Pi 4 Pro | 42.74 FPS | 56.21 FPS |
+| Orange Pi Zero 3W | 44.43 FPS | 54.90 FPS |
+| Cool Pi 4B | — | 82.03 FPS |
+
+These are short tests on the board: 96 JPEGs after 32 warm-up frames, including decode, inference, drawing and JPEG encoding. They exclude the network and are not sustained ratings. The boards also need a compatible vendor runtime, supplied separately.
+
+**Mixed licensing.** The A733 workers, launchers and Windows client are MIT. The Debian package also contains a proprietary Rockchip worker that is free for noncommercial use. Commercial use and redistribution of its proprietary portions require separate written permission.
+
+[Model guide and installation](v4.1.4/README.md) · [Release notes](v4.1.4/RELEASE-NOTES.md) · [Asset manifest](v4.1.4/ASSETS.json) · [Distribution terms](REDISTRIBUTION.md)
+
 ## V4.1.3 Dual1 — Allwinner A733 and Rockchip RK3588S
 
 **Download V4.1.3:** [Board engine, ARM64 .deb](https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/trapcompute-engine_4.1.3_arm64.deb) · [Windows installer](https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/TrapCompute-V4.1.3-Windows-Installer.zip) · [Checksums](https://github.com/jerem-six/TrapCompute/releases/download/v4.1.3/SHA256SUMS) · [All release files](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.3)
 
-**Models are not included, and this is not a ready-to-run install.** The software needs the exact compiled model for your board, which you must already have and be permitted to use. No verified public download for either model exists. Without that file, inference will not run. [Check the required models](v4.1.3/README.md#identify-your-model) before installing.
+**V4.1.3 cannot use the public models above. Models are not included, and this is not a ready-to-run install.** The software needs the exact compiled model for your board, which you must already have and be permitted to use. No verified public download for either model exists. Without that file, inference will not run. [Check the required models](v4.1.3/README.md#identify-your-model) before installing.
 
 Dual1 uses one Windows client for Orange Pi 4 Pro, the previously tested Orange Pi Zero 3W configuration and Cool Pi 4B. It also needs a compatible vendor runtime, supplied separately. [V4.1.2 for A733](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.2) remains available.
 
@@ -89,4 +107,4 @@ Run `python -B verify.py` from this directory to verify the checksums and reconc
 
 ## License
 
-The original source and documentation in this repository retain their [MIT licence](LICENSE). The [redistribution policy](REDISTRIBUTION.md) explains the separate terms for the V4.1.3 Rockchip binary and third-party materials.
+The original source and documentation in this repository retain their [MIT licence](LICENSE). The [redistribution policy](REDISTRIBUTION.md) explains the separate terms for the Rockchip binary in V4.1.3 and V4.1.4 and third-party materials.

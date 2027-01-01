@@ -2,9 +2,9 @@
 
 The [MIT License](LICENSE) covers the original TrapCompute source and documentation in this repository. It leaves upstream models, weights, SDKs, runtime libraries, vendor-derived assets, datasets and media outside the grant. The separate TrapLab-A733 license applies to the material it covers.
 
-## V4.1.3 Dual1
+## V4.1.3 and V4.1.4
 
-These terms apply to the [V4.1.3 release](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.3). [V4.1.2](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.2) remains available under its existing terms.
+These terms apply to the [V4.1.3](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.3) and [V4.1.4](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.4) releases. The Rockchip worker is byte-identical in both. Two licence files carried into V4.1.4 keep their V4.1.3 titles, and their terms apply to V4.1.4 as well. The V4.1.4 A733 companion worker, launchers and converter script are MIT. [V4.1.2](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.2) remains available under its existing terms.
 
 The [repository MIT licence](LICENSE) and all earlier grants remain in effect. The combined ARM64 package is a mixed-licence distribution. The Debian package contains the compiled Rockchip worker. Its proprietary implementation is excluded from this repository.
 
@@ -13,7 +13,7 @@ The [repository MIT licence](LICENSE) and all earlier grants remain in effect. T
 | Workstation client and installer, launchers, provisioning scripts, original A733 components, self-tests and TrapCompute documentation | Use, modify, distribute and sell under MIT. Retain the copyright and permission notice in copies or substantial portions. |
 | Existing MIT code inside the Rockchip worker | The same MIT rights continue to apply to those portions. |
 | New TrapLab portions of `vision-worker-rk3588s` | Lawful recipients may install and run the unmodified worker as part of TrapCompute for noncommercial purposes, including noncommercial education and research. Installation, backup and recovery copies are permitted. |
-| Combined Debian package and bundles containing the proprietary worker | The free grant does not permit redistribution, modification, sublicensing, sale or publication of the proprietary portions. Share the [official release link](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.3). Obtain separate written permission before mirroring or repackaging the combined asset. |
+| Combined Debian package and bundles containing the proprietary worker | The free grant does not permit redistribution, modification, sublicensing, sale or publication of the proprietary portions. Share the official release link for [V4.1.3](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.3) or [V4.1.4](https://github.com/jerem-six/TrapCompute/releases/tag/v4.1.4). Obtain separate written permission before mirroring or repackaging the combined asset. |
 | Models, weights, SDKs, drivers and runtimes | Obtain separately under applicable terms. Neither the MIT grant nor the Rockchip worker licence supplies rights to these components. |
 
 Commercial use of the proprietary portions, including business operations and paid client work, requires a separate written licence. Contact [TrapLab](mailto:jeremyrray@gmail.com) for commercial or redistribution permission. The [worker licence](v4.1.3/LICENSE-RK3588S.txt) defines its scope, warranty limits and the 30-day remedy period after written notice of material breach. Termination of the free grant leaves existing MIT permissions and separate agreements intact.

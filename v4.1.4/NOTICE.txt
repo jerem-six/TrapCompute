@@ -1,0 +1,23 @@
+TrapCompute 4.1.4 Dual1. Copyright (c) 2026 TrapLab.
+
+Derived from the TrapCompute V4.1 streaming worker, V4.1.2 external-model
+packaging and synthetic smoke test. Their MIT terms remain unchanged.
+The Windows client and its installer are MIT-licensed. The Windows
+package does not contain the proprietary board worker.
+
+The combined ARM64 engine includes a proprietary Rockchip component.
+Read LICENSE.txt and LICENSE-RK3588S.txt before installation. On the
+board these files are in /usr/share/doc/trapcompute-engine/.
+The combined package is not licensed as a whole under MIT.
+Noncommercial use of the unmodified worker is free. For commercial
+use or redistribution permission, contact jeremyrray@gmail.com.
+
+Rockchip SDK, librknnrt, OpenCV, VIPLite, drivers and models remain
+subject to their respective terms. No vendor SDK, runtime library,
+model weights or private test data are included.
+
+The RK3588S worker was built with the Rockchip RKNN SDK and uses a
+separately installed RKNN runtime. Rockchip's SDK license is included
+as LICENSE-ROCKCHIP-RKNN.txt. It applies to Rockchip's software, not
+to TrapLab's or MIT-licensed code. No Rockchip SDK, header, runtime
+library or model is included. Rockchip does not endorse this project.
